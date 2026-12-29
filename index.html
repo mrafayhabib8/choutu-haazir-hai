@@ -169,7 +169,7 @@ function picFor(i,input){let f=input.files[0];if(!f)return;let r=new FileReader(
 let deferred;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;document.getElementById('install').style.display='block'});
 document.getElementById('install').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}else{alert('Browser ke menu (⋮) mein ja kar "Add to Home Screen" / "Install App" dabayen. App mobile par download ho jayegi.')}};
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
-</script><footer><b>Choutu Haazir Hai</b><br>FAST • SAFE • RELIABLE<br>Isakhel — Samosa, Sabzi aur roz ki cheezen ghar tak<br>Order: WhatsApp 0343 8701874<br><button onclick="admin()" style="background:transparent;color:#888;border:0;cursor:pointer">Admin</button><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;max-width:900px;margin:14px auto">
+</script><footer><b>Choutu Haazir Hai</b><br>FAST • SAFE • RELIABLE<br>Isakhel — Samosa, Sabzi aur roz ki cheezen ghar tak<br>Order: WhatsApp 0343 8701874<br><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;max-width:900px;margin:14px auto">
 <div style="background:#fff;border:2px solid #ffcf00;border-radius:14px;padding:14px"><b>🚚 Free Delivery</b><br>Rs 2000 se upar order par</div>
 <div style="background:#fff;border:2px solid #ffcf00;border-radius:14px;padding:14px"><b>↩️ Paisay Wapas</b><br>Cheez kharab ho to badal denge</div>
 <div style="background:#fff;border:2px solid #ffcf00;border-radius:14px;padding:14px"><b>📞 Madad</b><br>WhatsApp par foran jawab</div>

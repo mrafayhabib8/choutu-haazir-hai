@@ -1,7 +1,7 @@
 <!doctype html><html lang="ur"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Choutu Haazir Hai — Samosa, Sabzi aur Roz ki Cheezen Ghar Tak</title>
 <meta name="description" content="Choutu Haazir Hai: samosa, sabzi, doodh, anday aur roz ki cheezen ghar tak. Fast, Safe, Reliable delivery Isakhel.">
-<meta name="keywords" content="Choutu Haazir Hai, samosa delivery Isakhel, sabzi delivery, online shopping Isakhel, khana delivery, kapde, shoes, medicine delivery Pakistan">
+<meta name="keywords" content="Choutu Haazir Hai, Choto Hazir Hai, چھوٹو حاضر ہے, چھوٹو حاظر ہے, آن لائن ڈیلیوری عیسیٰ خیل, سموسہ ڈیلیوری, سبزی ڈیلیوری, Chotu Hazir Hai, Choutu Hazir Hai, samosa delivery Isakhel, sabzi delivery, online shopping Isakhel, khana delivery, kapde, shoes, medicine delivery Pakistan">
 <meta property="og:title" content="Choutu Haazir Hai — Samosa, Sabzi aur Sab Kuch Ghar Tak">
 <meta property="og:description" content="Fast, Safe, Reliable delivery Isakhel. Samosa, sabzi, kapde, shoes, medicine — order WhatsApp par.">
 <meta property="og:image" content="logo.jpg"><meta name="robots" content="index, follow">
@@ -47,7 +47,7 @@ footer{background:#1a1a1a;color:#fff;text-align:center;padding:26px 16px 120px}f
 </div></div>
 <div class="bar"><input id="search" placeholder="Cheez search karo... samosa, sabzi, doodh" oninput="render()"></div>
 <div class="cats" id="cats"></div>
-<div class="grid" id="grid"></div>
+<h3 style="text-align:center;margin:18px 0 0">⭐ Roz Marra ki Cheezen</h3><div class="grid" id="grid"></div>
 <div class="form"><h3>Delivery ki maloomat</h3>
 <input id="name" placeholder="Aap ka naam"><input id="phone" placeholder="Mobile number"><input id="address" placeholder="Ghar ka address / mohalla">
 <p>Delivery fee: <b>Rs 100</b> &nbsp;•&nbsp; Cash on Delivery</p></div>
@@ -59,7 +59,10 @@ const items=[
 ["Ghar","🥛","Doodh 1 Liter",220],["Ghar","🍞","Bread",120],["Ghar","🥚","Anday 12",360],["Ghar","🍚","Chawal 1kg",320],["Ghar","🫓","Atta 5kg",900],["Ghar","🍬","Cheeni 1kg",180],
 ["Kapde","👕","T-Shirt",800],["Kapde","👖","Jeans Pant",1800],["Kapde","👗","Ladies Suit",2500],["Kapde","🧥","Jacket",3000],
 ["Shoes","👟","Jogger Shoes",2200],["Shoes","👞","Formal Shoes",2500],["Shoes","🩴","Chappal",600],["Shoes","👠","Ladies Sandal",1500],
+["Fruit","🍎","Seb 1kg",350],["Fruit","🍌","Kela 1 Dozen",250],["Fruit","🍊","Malta 1kg",300],["Fruit","🍇","Angoor 1kg",500],["Fruit","🥭","Aam 1kg",600],
 ["Medicine","💊","Panadol",120],["Medicine","🩹","Bandage Pack",200],["Medicine","🧴","Dettol",350],["Medicine","🌡️","Thermometer",450]];
+const daily=["Doodh 1 Liter","Anday 12","Bread","Sabzi Mix 1kg","Samosa (1)","Aloo 1kg","Tamatar 1kg","Atta 5kg"];
+items.sort((a,b)=>(daily.indexOf(a[2])<0?99:daily.indexOf(a[2]))-(daily.indexOf(b[2])<0?99:daily.indexOf(b[2])));
 let cart={},cat="Sab";
 const cats=["Sab",...new Set(items.map(i=>i[0]))];
 document.getElementById('cats').innerHTML=cats.map(c=>`<button class="${c==cat?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join('');

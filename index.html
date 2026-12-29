@@ -183,4 +183,12 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
 <input id="dealOldP" type="number" placeholder="Purani price Rs" style="width:100%;padding:12px;margin:6px 0;border:2px solid #ffcf00;border-radius:12px;box-sizing:border-box">
 <input id="dealNewP" type="number" placeholder="Deal price Rs" style="width:100%;padding:12px;margin:6px 0;border:2px solid #ffcf00;border-radius:12px;box-sizing:border-box">
 <button onclick="saveDeal()" style="background:#146c43;color:#fff;border:0;padding:12px 22px;border-radius:999px;font-weight:900">Deal Lagao</button>
-<br><br><button onclick="addItem()" style="background:#1a1a1a;color:#ffcf00;border:0;padding:12px 22px;border-radius:999px;font-weight:900">Cheez Add Karo</button></div></body></html>
+<br><br><button onclick="addItem()" style="background:#1a1a1a;color:#ffcf00;border:0;padding:12px 22px;border-radius:999px;font-weight:900">Cheez Add Karo</button></div><div id="upd" style="display:none;position:fixed;bottom:90px;left:14px;right:14px;background:#1a1a1a;color:#fff;border:2px solid #ffcf00;border-radius:16px;padding:16px;text-align:center;z-index:99">
+<b>🔄 Naya version aa gaya!</b><br>
+<button onclick="location.reload(true)" style="background:#ffcf00;color:#1a1a1a;border:0;padding:12px 26px;border-radius:999px;font-weight:900;margin-top:8px;cursor:pointer">Update Karo</button></div>
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>{
+r.addEventListener('updatefound',()=>{let w=r.installing;w.addEventListener('statechange',()=>{
+if(w.state=='installed'&&navigator.serviceWorker.controller)document.getElementById('upd').style.display='block'})});
+setInterval(()=>r.update(),60000)})}
+</script></body></html>

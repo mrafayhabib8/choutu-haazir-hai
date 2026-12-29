@@ -1,2 +1,2 @@
-const C='choutu-v1';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','logo.jpg','manifest.webmanifest'])));self.skipWaiting()});
+const C='choutu-v2';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','logo.jpg','manifest.webmanifest'])));self.skipWaiting()});
 self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))});

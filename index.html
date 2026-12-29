@@ -47,6 +47,24 @@ footer{background:#1a1a1a;color:#fff;text-align:center;padding:26px 16px 120px}f
 </div></div>
 <div class="bar"><input id="search" placeholder="Cheez search karo... samosa, sabzi, doodh" oninput="render()"></div>
 <div class="cats" id="cats"></div>
+
+<div style="max-width:900px;margin:16px auto;padding:0 14px">
+<div style="background:#1a1a1a;color:#fff;border-radius:18px;padding:20px;text-align:center">
+<div style="font-size:26px;font-weight:900">No Traffic. No Parking. <span style="color:#ffcf00">No Petrol.</span></div>
+<p>Samosa, sabzi, medicine, kapde, shoes — sab ghar tak, Isakhel mein.</p>
+<div><span class="badge">⚡ Instant Delivery</span><span class="badge">💊 Medicine WhatsApp Par</span><span class="badge">💵 Cash / JazzCash / Easypaisa</span></div></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px">
+<div style="background:#fff;border:2px solid #ffcf00;border-radius:16px;padding:16px"><b>💊 Medicine chahiye?</b><p>Prescription ki picture WhatsApp karo, medicine ghar ayegi.</p><a href="https://wa.me/923438701874?text=Assalamualaikum,%20medicine%20chahiye" target="_blank" style="background:#25d366;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:900">Prescription Bhejo</a></div>
+<div style="background:#fff;border:2px solid #ffcf00;border-radius:16px;padding:16px"><b>📝 List bhejo, bas</b><p>List likho, picture bhejo ya voice note — hum total bata kar ghar pahuncha denge.</p><a href="https://wa.me/923438701874?text=Assalamualaikum,%20meri%20list%20ye%20hai:" target="_blank" style="background:#25d366;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:900">List WhatsApp Karo</a></div>
+<div style="background:#fff;border:2px solid #ffcf00;border-radius:16px;padding:16px"><b>👶 Baby Care</b><p>Diaper, formula, wipes — ghar baithe mangwao.</p></div>
+</div>
+<div style="background:#fff;border:2px solid #ffcf00;border-radius:16px;padding:18px;margin-top:12px">
+<h3 style="margin-top:0">Sawal Jawab</h3>
+<p><b>Delivery kitni dair mein?</b><br>Isakhel mein 30-45 minute, subah 8 se raat 10 tak.</p>
+<p><b>Payment kaise?</b><br>Cash on Delivery, JazzCash ya Easypaisa.</p>
+<p><b>Medicine kaise mangwaon?</b><br>Prescription ki picture WhatsApp karo, hum confirm karke layenge.</p>
+<p><b>10 order par kya milega?</b><br>Choutu Card mukammal hoga, 1 delivery FREE.</p>
+</div></div>
 <h3 style="text-align:center;margin:18px 0 0">⭐ Roz Marra ki Cheezen</h3><div class="grid" id="grid"></div>
 <div class="form"><h3>Delivery ki maloomat</h3>
 <input id="name" placeholder="Aap ka naam"><input id="phone" placeholder="Mobile number"><input id="address" placeholder="Ghar ka address / mohalla">
@@ -60,6 +78,8 @@ const items=[
 ["Kapde","👕","T-Shirt",800],["Kapde","👖","Jeans Pant",1800],["Kapde","👗","Ladies Suit",2500],["Kapde","🧥","Jacket",3000],
 ["Shoes","👟","Jogger Shoes",2200],["Shoes","👞","Formal Shoes",2500],["Shoes","🩴","Chappal",600],["Shoes","👠","Ladies Sandal",1500],
 ["Fruit","🍎","Seb 1kg",350],["Fruit","🍌","Kela 1 Dozen",250],["Fruit","🍊","Malta 1kg",300],["Fruit","🍇","Angoor 1kg",500],["Fruit","🥭","Aam 1kg",600],
+["Baby Care","👶","Diaper Pack",1200],["Baby Care","🍼","Baby Formula",2800],["Baby Care","🧻","Baby Wipes",350],
+["Beauty","🧴","Shampoo",650],["Beauty","💄","Lipstick",800],["Beauty","🧼","Face Wash",550],
 ["Medicine","💊","Panadol",120],["Medicine","🩹","Bandage Pack",200],["Medicine","🧴","Dettol",350],["Medicine","🌡️","Thermometer",450]];
 const daily=["Doodh 1 Liter","Anday 12","Bread","Sabzi Mix 1kg","Samosa (1)","Aloo 1kg","Tamatar 1kg","Atta 5kg"];
 items.sort((a,b)=>(daily.indexOf(a[2])<0?99:daily.indexOf(a[2]))-(daily.indexOf(b[2])<0?99:daily.indexOf(b[2])));

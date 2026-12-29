@@ -27,18 +27,18 @@ header img{border:4px solid #1a1a1a;box-shadow:0 8px 20px rgba(0,0,0,.2)}
 .badge{display:inline-block;background:#1a1a1a;color:#ffcf00;padding:5px 14px;border-radius:999px;font-weight:900;font-size:13px;margin:4px}
 footer{background:#1a1a1a;color:#fff;text-align:center;padding:26px 16px 120px}footer b{color:#ffcf00}
 </style></head><body>
-<header><img src="logo.jpg" alt="Choutu Haazir Hai"><h1>Choutu Haazir Hai</h1><div><b>FAST • SAFE • RELIABLE</b><br>Samosa, Sabzi aur roz ki cheezen ghar tak — Isakhel</div><div><span class='badge'>⏰ Subah 8 — Raat 10</span><span class='badge'>🛵 Delivery Rs 100</span><span class='badge'>💵 Cash on Delivery</span></div></header>
+<header><img src="logo.jpg" alt="Choutu Haazir Hai"><h1>Choutu Haazir Hai</h1><div><b>FAST • SAFE • RELIABLE</b><br>Samosa, Sabzi aur roz ki cheezen ghar tak — Isakhel</div><div><span class='badge'>⏰ Subah 8 — Raat 10</span><span class='badge'>🛵 Delivery Rs 150</span><span class='badge'>💵 Cash on Delivery</span></div></header>
 <div style="max-width:900px;margin:14px auto 0;padding:0 14px;text-align:center">
 <button onclick="googleLogin()" style="background:#fff;border:2px solid #ddd;padding:13px 26px;border-radius:999px;font-weight:900;font-size:16px;cursor:pointer">🔐 Continue with Google</button>
 <div id="userBox" style="margin-top:10px;font-weight:700"></div>
-<div id="cardBox" style="background:#fff;border:3px dashed #ffcf00;border-radius:16px;padding:16px;margin-top:12px">
+<div id="myOrders" style="text-align:left"></div><div id="cardBox" style="background:#fff;border:3px dashed #ffcf00;border-radius:16px;padding:16px;margin-top:12px">
 <b>🎁 Choutu Card</b><br><span id="cardText">10 order mukammal karo, 1 delivery FREE milegi!</span>
 <div style="background:#eee;border-radius:999px;height:16px;margin-top:10px;overflow:hidden"><div id="cardBar" style="background:#25d366;height:100%;width:0%"></div></div>
 <div id="cardCount" style="margin-top:6px">0 / 10 order</div>
 <button id="cardSend" onclick="sendCard()" style="display:none;background:#25d366;color:#fff;border:0;padding:12px 24px;border-radius:999px;font-weight:900;margin-top:10px;cursor:pointer">Card WhatsApp Karo — FREE Delivery Lo</button>
 </div></div>
 <button id="install">📲 App Download / Install Karo</button><div style="max-width:900px;margin:14px auto 0;padding:0 14px"><div style="background:#1a1a1a;color:#ffcf00;border-radius:16px;padding:16px;text-align:center;font-weight:900">🎉 Pehle order par delivery FREE — code: CHOUTU</div>
-<div style="display:flex;gap:8px;text-align:center;margin-top:10px"><div style="flex:1;background:#fff;border:2px solid #ffcf00;border-radius:14px;padding:10px"><b>1</b><br>Cheez chuno</div><div style="flex:1;background:#fff;border:2px solid #ffcf00;border-radius:14px;padding:10px"><b>2</b><br>Order bhejo</div><div style="flex:1;background:#fff;border:2px solid #ffcf00;border-radius:14px;padding:10px"><b>3</b><br>30-45 min mein ghar</div></div></div>
+</div></div>
 <div style="max-width:900px;margin:14px auto 0;padding:0 14px"><div style="background:linear-gradient(135deg,#ffcf00,#ffb300);border:3px solid #1a1a1a;border-radius:18px;padding:18px;text-align:center">
 <div style="font-size:15px;font-weight:900">🔥 AAJ KI DEAL 🔥</div>
 <div id="dealTitle" style="font-size:26px;font-weight:900;margin:6px">12 Samosay + Sabzi Mix 1kg</div>
@@ -47,6 +47,8 @@ footer{background:#1a1a1a;color:#fff;text-align:center;padding:26px 16px 120px}f
 </div></div>
 <div class="bar"><input id="search" placeholder="Cheez search karo... samosa, sabzi, doodh" oninput="render()"></div>
 <div class="cats" id="cats"></div>
+<div style="text-align:center;margin:8px"><select id="sort" onchange="render()" style="padding:10px;border:2px solid #ffcf00;border-radius:999px;font-weight:900">
+<option value="">Sort: Pehle Roz Marra</option><option value="low">Price: Kam se Zyada</option><option value="high">Price: Zyada se Kam</option><option value="name">Naam A-Z</option></select></div>
 
 <div style="max-width:900px;margin:16px auto;padding:0 14px">
 <div style="background:#1a1a1a;color:#fff;border-radius:18px;padding:20px;text-align:center">
@@ -68,8 +70,11 @@ footer{background:#1a1a1a;color:#fff;text-align:center;padding:26px 16px 120px}f
 <h3 style="text-align:center;margin:18px 0 0">⭐ Roz Marra ki Cheezen</h3><div class="grid" id="grid"></div>
 <div class="form"><h3>Delivery ki maloomat</h3>
 <input id="name" placeholder="Aap ka naam"><input id="phone" placeholder="Mobile number"><input id="address" placeholder="Ghar ka address / mohalla">
-<p>Delivery fee: <b>Rs 100</b> &nbsp;•&nbsp; Cash on Delivery</p></div>
-<div id="cart"><span id="total">Cart khali hai</span> &nbsp; <a id="order" href="#" target="_blank">WhatsApp par Order Karo</a></div>
+<h3>📍 Map — Isakhel</h3>
+<iframe src="https://www.google.com/maps?q=Isakhel,Pakistan&output=embed" style="width:100%;height:300px;border:2px solid #ffcf00;border-radius:16px" loading="lazy"></iframe>
+<button onclick="myLocation()" style="background:#1a1a1a;color:#ffcf00;border:0;padding:12px 22px;border-radius:999px;font-weight:900;margin:10px 0;cursor:pointer">📍 Meri Location Lagao</button>
+<p><b>Delivery area:</b> Isakhel sheher aur aas paas ke mohallay</p><p>Delivery fee: <b>Rs 150</b> &nbsp;•&nbsp; Cash on Delivery</p></div>
+<div id="cart"><span id="total">Cart khali hai</span> &nbsp; <button onclick="placeOrder()" style="background:#ffcf00;color:#1a1a1a;border:0;padding:12px 22px;border-radius:999px;font-weight:900;cursor:pointer">Order Karo</button><a id="order" href="#" style="display:none"></a></div>
 <script>
 const items=[
 ["Khana","🥟","Samosa (1)",50],["Khana","🥟","Samosa (12)",550],["Khana","🍟","French Fries",200],["Khana","🍔","Burger",350],
@@ -80,6 +85,8 @@ const items=[
 ["Fruit","🍎","Seb 1kg",350],["Fruit","🍌","Kela 1 Dozen",250],["Fruit","🍊","Malta 1kg",300],["Fruit","🍇","Angoor 1kg",500],["Fruit","🥭","Aam 1kg",600],
 ["Baby Care","👶","Diaper Pack",1200],["Baby Care","🍼","Baby Formula",2800],["Baby Care","🧻","Baby Wipes",350],
 ["Beauty","🧴","Shampoo",650],["Beauty","💄","Lipstick",800],["Beauty","🧼","Face Wash",550],
+["Masale","🌶️","Lal Mirch 100g",180],["Masale","🧂","Namak 1kg",80],["Dalein","🫘","Daal Chana 1kg",350],["Dalein","🫘","Daal Masoor 1kg",320],
+["Chai","🍵","Chai Patti 430g",1070],["Snacks","🍪","Biscuit Pack",100],["Snacks","🍫","Chocolate",150],
 ["Medicine","💊","Panadol",120],["Medicine","🩹","Bandage Pack",200],["Medicine","🧴","Dettol",350],["Medicine","🌡️","Thermometer",450]];
 const daily=["Doodh 1 Liter","Anday 12","Bread","Sabzi Mix 1kg","Samosa (1)","Aloo 1kg","Tamatar 1kg","Atta 5kg"];
 items.sort((a,b)=>(daily.indexOf(a[2])<0?99:daily.indexOf(a[2]))-(daily.indexOf(b[2])<0?99:daily.indexOf(b[2])));
@@ -90,15 +97,16 @@ function render(){
  document.getElementById('cats').innerHTML=cats.map(c=>`<button class="${c==cat?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join('');
  const q=document.getElementById('search').value.toLowerCase();
  document.getElementById('grid').innerHTML=items.map((it,i)=>({it,i})).filter(({it})=>(cat=="Sab"||it[0]==cat)&&it[2].toLowerCase().includes(q))
- .map(({it,i})=>`<div class="card">${it[4]?`<img src="${it[4]}" style="width:100%;height:130px;object-fit:cover;border-radius:12px">`:`<div class="emoji">${it[1]}</div>`}<b>${it[2]}</b><div class="price">Rs ${it[3]}</div><div class="qty"><button onclick="chg(${i},-1)">−</button> <b>${cart[i]||0}</b> <button onclick="chg(${i},1)">+</button></div></div>`).join('');
+ .sort((a,b)=>{let v=document.getElementById('sort').value;return v=='low'?a.it[3]-b.it[3]:v=='high'?b.it[3]-a.it[3]:v=='name'?a.it[2].localeCompare(b.it[2]):0})
+ .map(({it,i})=>`<div class="card">${it[4]?`<img src="${it[4]}" style="width:100%;height:130px;object-fit:cover;border-radius:12px">`:`<div class="emoji">${it[1]}</div>`}<b>${it[2]}</b>${['Doodh 1 Liter','Samosa (12)','Sabzi Mix 1kg'].includes(it[2])?'<div style="background:#c0392b;color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:900;display:inline-block">⭐ Best Seller</div>':''}<div class="price">Rs ${it[3]}</div><div style="color:#146c43;font-size:13px;font-weight:900">✓ Verified • Isakhel</div><div class="qty"><button onclick="chg(${i},-1)">−</button> <b>${cart[i]||0}</b> <button onclick="chg(${i},1)">+</button></div></div>`).join('');
  update();
 }
 function chg(i,d){cart[i]=Math.max(0,(cart[i]||0)+d);if(!cart[i])delete cart[i];render()}
 function update(){
  let lines=Object.entries(cart).map(([i,q])=>items[i][2]+' × '+q+' = Rs '+(items[i][3]*q));
  let sum=Object.entries(cart).reduce((s,[i,q])=>s+items[i][3]*q,0);
- document.getElementById('total').textContent=lines.length?('Total Rs '+(sum+100)+' (delivery Rs 100 shamil)'):'Cart khali hai';
- const msg='Assalamualaikum, Choutu Haazir Hai order:\n'+lines.join('\n')+'\nDelivery: Rs 100\nTotal: Rs '+(sum+100)+'\nNaam: '+document.getElementById('name').value+'\nPhone: '+document.getElementById('phone').value+'\nAddress: '+document.getElementById('address').value;
+ document.getElementById('total').textContent=lines.length?('Total Rs '+(sum+150)+' (delivery Rs 150 shamil)'):'Cart khali hai';
+ const msg='Assalamualaikum, Choutu Haazir Hai order:\n'+lines.join('\n')+'\nDelivery: Rs 150\nTotal: Rs '+(sum+150)+'\nNaam: '+document.getElementById('name').value+'\nPhone: '+document.getElementById('phone').value+'\nAddress: '+document.getElementById('address').value;
  document.getElementById('order').href='https://wa.me/923438701874?text='+encodeURIComponent(msg);
 }
 document.querySelectorAll('.form input').forEach(el=>el.addEventListener('input',update));
@@ -110,8 +118,10 @@ function googleLogin(){
  else{let e=prompt('Apni Gmail likho (live app par Google button se login hoga)');if(e)onUser(e)}}
 function onGoogle(r){try{let d=JSON.parse(atob(r.credential.split('.')[1]));onUser(d.email)}catch(e){}}
 function onUser(email){user={email};localStorage.setItem('choutuUser',JSON.stringify(user));showUser();
- if(email.toLowerCase()=='rafayhabib55@gmail.com'){document.getElementById('adminPanel').style.display='block';adminRender();alert('Admin panel khul gaya, Rafay Habib!')}}
-function showUser(){if(user)document.getElementById('userBox').textContent='Assalamualaikum, '+user.email;showCard()}
+ if(email.toLowerCase()=='rafayhabib55@gmail.com'){document.getElementById('adminPanel').style.display='block';adminRender();adminOrders();if('Notification' in window)Notification.requestPermission();alert('Admin panel khul gaya, Rafay Habib!')}}
+function showMyOrders(){let all=JSON.parse(localStorage.getItem('choutuOrdersList')||'[]');
+document.getElementById('myOrders').innerHTML=all.length?'<h3>📦 Mere Order</h3>'+all.slice(0,5).map(o=>`<div style="background:#fff;border:2px solid #ffcf00;border-radius:14px;padding:12px;margin:8px 0"><b>${o.id}</b> — <b style="color:#146c43">${o.status}</b><br>${o.lines.join(', ')}<br>Total Rs ${o.total} • ${o.time}</div>`).join(''):''}
+function showUser(){showMyOrders();if(user)document.getElementById('userBox').textContent='Assalamualaikum, '+user.email;showCard()}
 function showCard(){document.getElementById('cardCount').textContent=Math.min(orders,10)+' / 10 order';
  document.getElementById('cardBar').style.width=Math.min(orders,10)*10+'%';
  if(orders>=10){document.getElementById('cardText').innerHTML='<b>Mubarak! Aap ka Choutu Card tayar hai 🎉</b>';document.getElementById('cardSend').style.display='inline-block'}}
@@ -119,6 +129,27 @@ function sendCard(){let msg='Assalamualaikum, mera Choutu Card mukammal ho gaya 
  window.open('https://wa.me/923438701874?text='+encodeURIComponent(msg),'_blank')}
 document.getElementById('order').addEventListener('click',()=>{if(Object.keys(cart).length){orders++;localStorage.setItem('choutuOrders',orders);showCard()}});
 showUser();
+function myLocation(){if(!navigator.geolocation)return alert('Location nahi mili');
+navigator.geolocation.getCurrentPosition(pos=>{let link='https://maps.google.com/?q='+pos.coords.latitude+','+pos.coords.longitude;
+document.getElementById('address').value=link;update();alert('Location lag gayi! Order ke saath jayegi.')},()=>alert('Location ki ijazat do'))}
+function placeOrder(){
+ if(!Object.keys(cart).length)return alert('Pehle cheez chuno');
+ let name=document.getElementById('name').value,phone=document.getElementById('phone').value,addr=document.getElementById('address').value;
+ if(!name||!phone)return alert('Naam aur mobile number likho');
+ let lines=Object.entries(cart).map(([i,q])=>items[i][2]+' × '+q);
+ let sum=Object.entries(cart).reduce((t,[i,q])=>t+items[i][3]*q,0)+150;
+ let ord={id:'CH'+Date.now().toString().slice(-6),name,phone,addr,lines,total:sum,status:'Naya Order',time:new Date().toLocaleString()};
+ let all=JSON.parse(localStorage.getItem('choutuOrdersList')||'[]');all.unshift(ord);localStorage.setItem('choutuOrdersList',JSON.stringify(all));
+ if('Notification' in window&&Notification.permission=='granted')new Notification('Choutu Haazir Hai — Naya Order!',{body:ord.id+' • Rs '+sum});
+ alert('Order ho gaya! Order number: '+ord.id+'\nTotal: Rs '+sum+'\nAdmin ko notification bhej di hai.');
+ cart={};render();showMyOrders();}
+function adminOrders(){let all=JSON.parse(localStorage.getItem('choutuOrdersList')||'[]');
+ document.getElementById('adminList').innerHTML='<h4>Orders ('+all.length+')</h4>'+(all.length?all.map(o=>`<div style="background:#fff;border:2px solid #25d366;border-radius:12px;padding:12px;margin:6px 0"><b>${o.id}</b> • ${o.status}<br>${o.name} • ${o.phone}<br>${o.addr}<br>${o.lines.join(', ')}<br><b>Total Rs ${o.total}</b> • ${o.time}<br>
+<button onclick="setStatus('${o.id}','Confirm ho gaya')" style="background:#146c43;color:#fff;border:0;padding:9px 16px;border-radius:999px;font-weight:900;margin:4px;cursor:pointer">✓ Order Confirm</button>
+<button onclick="setStatus('${o.id}','Raste mein hai')" style="background:#ffcf00;color:#1a1a1a;border:0;padding:9px 16px;border-radius:999px;font-weight:900;margin:4px;cursor:pointer">🛵 Raste Mein</button>
+<button onclick="setStatus('${o.id}','Pahunch gaya ✓')" style="background:#1a1a1a;color:#ffcf00;border:0;padding:9px 16px;border-radius:999px;font-weight:900;margin:4px;cursor:pointer">✓ Pahunch Gaya</button></div>`).join(''):'Abhi koi order nahi')+document.getElementById('adminList').innerHTML}
+function setStatus(id,st){let all=JSON.parse(localStorage.getItem('choutuOrdersList')||'[]');
+all=all.map(o=>o.id==id?{...o,status:st}:o);localStorage.setItem('choutuOrdersList',JSON.stringify(all));adminRender();adminOrders();alert(id+': '+st)}
 function saveDeal(){let d={t:document.getElementById('dealName').value,o:document.getElementById('dealOldP').value,p:document.getElementById('dealNewP').value};
 if(!d.t||!d.p)return alert('Deal ka naam aur price likho');localStorage.setItem('choutuDeal',JSON.stringify(d));showDeal();alert('Deal lag gayi!')}
 function showDeal(){try{let d=JSON.parse(localStorage.getItem('choutuDeal'));if(d){document.getElementById('dealTitle').textContent=d.t;document.getElementById('dealOld').textContent='Rs '+d.o;document.getElementById('dealPrice').textContent='Rs '+d.p}}catch(e){}}
@@ -126,7 +157,7 @@ showDeal();
 function deal(){cart[1]=(cart[1]||0)+1;cart[4]=(cart[4]||0)+1;render();alert('Aaj ki Deal cart mein add ho gayi! Neeche WhatsApp par order bhejo.')}
 function admin(){let pw=prompt('Admin password likho');if(pw!=='choutu123'){alert('Ghalat password');return}
 document.getElementById('adminPanel').style.display='block';adminRender()}
-function adminRender(){document.getElementById('adminList').innerHTML=items.map((it,i)=>`<div style="background:#fff;border:2px solid #ffcf00;border-radius:12px;padding:10px;margin:6px 0">${it[1]} <b>${it[2]}</b> — Rs <input type="number" value="${it[3]}" onchange="items[${i}][3]=+this.value;render();adminRender()" style="width:90px;padding:6px;border-radius:8px;border:1px solid #ccc"> <label style="background:#ffcf00;padding:8px 14px;border-radius:999px;font-weight:900;cursor:pointer">📷 Picture Lagao<input type="file" accept="image/*" style="display:none" onchange="picFor(${i},this)"></label> <button onclick="items.splice(${i},1);saveItems();render();adminRender()" style="background:#c0392b;color:#fff;border:0;padding:8px 14px;border-radius:999px;font-weight:900">Band Karo</button></div>`).join('')}
+function adminRender(){document.getElementById('adminList').innerHTML=items.map((it,i)=>`<div style="background:#fff;border:2px solid #ffcf00;border-radius:12px;padding:10px;margin:6px 0">${it[1]} <b>${it[2]}</b>${['Doodh 1 Liter','Samosa (12)','Sabzi Mix 1kg'].includes(it[2])?'<div style="background:#c0392b;color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:900;display:inline-block">⭐ Best Seller</div>':''} — Rs <input type="number" value="${it[3]}" onchange="items[${i}][3]=+this.value;render();adminRender()" style="width:90px;padding:6px;border-radius:8px;border:1px solid #ccc"> <label style="background:#ffcf00;padding:8px 14px;border-radius:999px;font-weight:900;cursor:pointer">📷 Picture Lagao<input type="file" accept="image/*" style="display:none" onchange="picFor(${i},this)"></label> <button onclick="items.splice(${i},1);saveItems();render();adminRender()" style="background:#c0392b;color:#fff;border:0;padding:8px 14px;border-radius:999px;font-weight:900">Band Karo</button></div>`).join('')}
 function addItem(){let n=document.getElementById('newName').value,p=+document.getElementById('newPrice').value;if(!n||!p)return alert('Naam aur price likho');
 let f=document.getElementById('newPic').files[0];
 if(f){let r=new FileReader();r.onload=()=>{items.push(['Ghar','🛒',n,p,r.result]);saveItems();render();adminRender()};r.readAsDataURL(f)}
@@ -138,7 +169,12 @@ function picFor(i,input){let f=input.files[0];if(!f)return;let r=new FileReader(
 let deferred;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;document.getElementById('install').style.display='block'});
 document.getElementById('install').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}else{alert('Browser ke menu (⋮) mein ja kar "Add to Home Screen" / "Install App" dabayen. App mobile par download ho jayegi.')}};
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
-</script><footer><b>Choutu Haazir Hai</b><br>FAST • SAFE • RELIABLE<br>Isakhel — Samosa, Sabzi aur roz ki cheezen ghar tak<br>Order: WhatsApp 0343 8701874<br><button onclick="admin()" style="background:transparent;color:#888;border:0;cursor:pointer">Admin</button></footer>
+</script><footer><b>Choutu Haazir Hai</b><br>FAST • SAFE • RELIABLE<br>Isakhel — Samosa, Sabzi aur roz ki cheezen ghar tak<br>Order: WhatsApp 0343 8701874<br><button onclick="admin()" style="background:transparent;color:#888;border:0;cursor:pointer">Admin</button><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;max-width:900px;margin:14px auto">
+<div style="background:#fff;border:2px solid #ffcf00;border-radius:14px;padding:14px"><b>🚚 Free Delivery</b><br>Rs 2000 se upar order par</div>
+<div style="background:#fff;border:2px solid #ffcf00;border-radius:14px;padding:14px"><b>↩️ Paisay Wapas</b><br>Cheez kharab ho to badal denge</div>
+<div style="background:#fff;border:2px solid #ffcf00;border-radius:14px;padding:14px"><b>📞 Madad</b><br>WhatsApp par foran jawab</div>
+<div style="background:#fff;border:2px solid #ffcf00;border-radius:14px;padding:14px"><b>🔒 Mehfooz Payment</b><br>Cash, JazzCash, Easypaisa</div></div>
+</footer>
 <div id="adminPanel" style="display:none;max-width:900px;margin:auto;padding:18px"><h3>Admin Panel</h3><div id="adminList"></div>
 <input id="newPic" type="file" accept="image/*" style="width:100%;padding:12px;margin:6px 0;border:2px solid #ffcf00;border-radius:12px;box-sizing:border-box"><input id="newName" placeholder="Nayi cheez ka naam" style="width:100%;padding:12px;margin:6px 0;border:2px solid #ffcf00;border-radius:12px;box-sizing:border-box">
 <input id="newPrice" type="number" placeholder="Price Rs" style="width:100%;padding:12px;margin:6px 0;border:2px solid #ffcf00;border-radius:12px;box-sizing:border-box">
